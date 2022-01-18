@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stego-fountain-vault"
+version = "1.0.0"
+description = "Rateless fountain-code steganography with deniable dual volumes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Aria Abbasi", email = "89128045+Aria-Abbasi@users.noreply.github.com" }]
+keywords = ["steganography", "fountain-codes", "chacha20", "argon2id", "image"]
+dependencies = [
+  "numpy>=1.26,<3",
+  "pillow>=10.3,<12",
+  "argon2-cffi>=23.1,<26",
+  "cryptography>=42,<46",
+  "typer>=0.12,<1",
+  "fastapi>=0.111,<1",
+  "uvicorn>=0.30,<1",
+  "pydantic>=2.7,<3",
+  "httpx>=0.27,<1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2,<9", "pytest-asyncio>=0.23,<1", "ruff>=0.5,<1"]
+
+[project.scripts]
+stego-vault = "cli:app"
+
+[tool.setuptools]
+py-modules = ["cli"]
+
+[tool.setuptools.packages.find]
+include = ["vault*", "server*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "B008"]
